@@ -2,7 +2,7 @@
 
 package.path = "tests/?.lua;" .. package.path
 
-local FILES = { "maelstrom_test", "stormstrike_test", "core_test", "replay_test" }
+local FILES = { "maelstrom_test", "stormstrike_test", "core_test", "replay_test", "performance_test" }
 
 local write = function(text) io.stdout:write(text, "\n") end -- the fake game replaces print
 local passed, failed = 0, 0

@@ -65,6 +65,10 @@ Class files stop loading right away on other classes. A new alt means a new fold
 - Runs only on events. No `OnUpdate`, no polling, no libraries, no saved data.
 - Animations are built-in animation groups that run only while visible.
 - Buttons are looked up again only when the action bars change.
+- `tests/performance_test.lua` sets limits on the work and memory per event, so a slower change fails on GitHub.
+- Real time in game, in milliseconds per frame, from Blizzard's own profiler (no addon code needed):
+
+      /run for _,m in ipairs{"SessionAverageTime","PeakTime","CountTimeOver1Ms"} do print(m, C_AddOnProfiler.GetAddOnMetric("aa-addon", Enum.AddOnProfilerMetric[m])) end
 
 ## Commands
 - `/aa test`: plays stacks 1 to 5 and both glows, without a fight.
