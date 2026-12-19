@@ -1,0 +1,233 @@
+5.337 - YOU CAST LOGINEFFECT id=836
+5.337 - CAST: LB=2174 CL=2174 HW=2609 GW=2609 AR=8696 LBcost=85 haste=15.000  <own cast>
+5.337 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <own cast>
+8.470 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=80 haste=15.000  <overlay>
+8.470 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <own cast+1 frame>
+60.321 - --- combat start
+60.321 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+60.321 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <UNIT_AURA>
+65.522 - --- combat end
+65.522 - MW BY ID: stacks=1  <combat end>
+65.522 - CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=15.000  <combat end>
+65.522 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <combat end>
+73.041 - --- combat start
+73.041 C MW BY ID: none  <UNIT_AURA>
+73.041 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <UNIT_AURA>
+73.041 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <UNIT_AURA>
+74.058 - --- combat end
+74.058 - MW BY ID: stacks=2  <combat end>
+74.058 - CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=15.000  <combat end>
+74.058 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <combat end>
+80.493 - --- combat start
+80.493 C MW BY ID: none  <SPELL_UPDATE_USABLE>
+80.493 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <SPELL_UPDATE_USABLE>
+80.493 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+90.997 - --- combat end
+90.997 - MW BY ID: stacks=2  <combat end>
+90.997 - CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=15.000  <combat end>
+90.997 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <combat end>
+103.085 - MW BY ID: none  <UNIT_AURA>
+103.085 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <UNIT_AURA>
+166.735 - SS: active=true onGCD=true start=29337.753 dur=1.304 lit=false  <SPELL_UPDATE_COOLDOWN>
+166.935 - YOU CAST Windfury Weapon id=8235
+168.419 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <overlay>
+171.103 - --- combat start
+171.103 C CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=SECRET  <SPELL_UPDATE_USABLE>
+171.103 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+171.353 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+174.320 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <UNIT_AURA>
+177.288 C CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=SECRET  <UNIT_AURA>
+178.621 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_COOLDOWN>
+178.905 C YOU CAST Lightning Bolt id=10391
+178.905 C CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=SECRET  <UNIT_AURA>
+179.588 - --- combat end
+179.588 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <combat end>
+179.588 - SS: active=true onGCD=true start=29349.639 dur=1.304 lit=false  <combat end>
+181.522 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <SPELL_UPDATE_USABLE>
+190.890 - --- combat start
+190.890 C CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=SECRET  <SPELL_UPDATE_USABLE>
+190.890 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+190.990 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+195.541 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <UNIT_AURA>
+196.391 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_COOLDOWN>
+197.758 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+198.725 C YOU CAST Lightning Bolt id=10391
+198.725 C CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=SECRET  <UNIT_AURA>
+199.409 - --- combat end
+199.409 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <combat end>
+199.409 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <combat end>
+214.647 - --- combat start
+214.647 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+214.647 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <UNIT_AURA>
+219.882 C CAST: LB=870 CL=2174 HW=2609 GW=0 AR=8696 LBcost=52 haste=SECRET  <UNIT_AURA>
+222.166 C CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=SECRET  <UNIT_AURA>
+224.434 C CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=SECRET  <UNIT_AURA>
+225.284 - --- combat end
+225.284 - MW BY ID: stacks=5  <combat end>
+225.284 - CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=15.000  <combat end>
+225.284 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <combat end>
+243.457 - --- combat start
+243.457 C MW BY ID: none  <SPELL_UPDATE_USABLE>
+243.457 C CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=SECRET  <SPELL_UPDATE_USABLE>
+243.457 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+244.807 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_COOLDOWN>
+245.091 C YOU CAST Lightning Bolt id=10391
+245.091 C CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=SECRET  <UNIT_AURA>
+246.357 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+250.607 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+256.440 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <UNIT_AURA>
+256.840 - --- combat end
+256.840 - MW BY ID: stacks=2  <combat end>
+256.840 - CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=15.000  <combat end>
+256.840 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <combat end>
+262.409 - SS: active=true onGCD=true start=29433.427 dur=1.304 lit=false  <SPELL_UPDATE_COOLDOWN>
+262.693 - YOU CAST Ghost Wolf id=1238640
+264.193 - SS: active=false onGCD=nil start=0 dur=0 lit=false  <SPELL_UPDATE_USABLE>
+268.945 - --- combat start
+268.945 C MW BY ID: none  <SPELL_UPDATE_USABLE>
+268.945 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <SPELL_UPDATE_USABLE>
+268.945 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_USABLE>
+269.078 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false  <SPELL_UPDATE_COOLDOWN>
+269.262 C YOU CAST Stormstrike id=17364
+269.262 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+270.579 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.32  <SPELL_UPDATE_USABLE>
+272.380 C CAST: LB=870 CL=2174 HW=2609 GW=0 AR=8696 LBcost=52 haste=SECRET  <UNIT_AURA>
+275.431 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=6.17  <SPELL_UPDATE_COOLDOWN>
+276.131 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=6.87  <SPELL_UPDATE_COOLDOWN>
+276.331 C YOU CAST Stormstrike id=17364
+276.331 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+277.448 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=1.12  <SPELL_UPDATE_COOLDOWN>
+277.548 C CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=SECRET  <UNIT_AURA>
+277.665 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=1.33  <SPELL_UPDATE_USABLE>
+281.000 - --- combat end
+281.000 - MW BY ID: stacks=4  <combat end>
+281.000 - CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=15.000  <combat end>
+281.000 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=4.67  <combat end>
+299.504 - SS: active=true onGCD=true start=29470.522 dur=1.304 lit=false since=23.17  <SPELL_UPDATE_COOLDOWN>
+299.788 - YOU CAST Ghost Wolf id=1238640
+301.288 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=24.96  <SPELL_UPDATE_USABLE>
+307.622 - MW BY ID: none  <UNIT_AURA>
+307.622 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <UNIT_AURA>
+315.409 - --- combat start
+315.409 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+315.409 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=39.08  <UNIT_AURA>
+317.193 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=40.86  <SPELL_UPDATE_COOLDOWN>
+317.460 C YOU CAST Stormstrike id=17364
+317.460 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+318.410 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <UNIT_AURA>
+318.760 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.30  <SPELL_UPDATE_USABLE>
+321.378 C CAST: LB=870 CL=2174 HW=2609 GW=0 AR=8696 LBcost=52 haste=SECRET  <UNIT_AURA>
+324.278 C CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=SECRET  <UNIT_AURA>
+325.211 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=7.75  <SPELL_UPDATE_USABLE+1 frame>
+330.208 C CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=SECRET  <UNIT_AURA>
+330.259 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=12.80  <SPELL_UPDATE_COOLDOWN>
+330.559 C YOU CAST Stormstrike id=17364
+330.559 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+331.809 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.25  <overlay>
+338.261 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=7.70  <poll>
+338.544 C YOU CAST Stormstrike id=17364
+338.544 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+339.795 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.25  <SPELL_UPDATE_USABLE>
+346.347 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=7.80  <poll>
+348.265 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=9.72  <SPELL_UPDATE_COOLDOWN>
+348.448 C YOU CAST Stormstrike id=17364
+348.448 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+349.782 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.33  <overlay>
+356.351 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=7.90  <poll>
+356.768 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=8.32  <SPELL_UPDATE_COOLDOWN>
+357.018 C YOU CAST Stormstrike id=17364
+357.018 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+358.318 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.30  <SPELL_UPDATE_USABLE>
+364.821 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=7.80  <poll>
+366.472 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=9.45  <SPELL_UPDATE_COOLDOWN>
+366.672 C YOU CAST Stormstrike id=17364
+366.672 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+367.989 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.32  <SPELL_UPDATE_USABLE+1 frame>
+371.838 C YOU CAST Healing Wave id=8005
+374.505 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=7.83  <SPELL_UPDATE_USABLE>
+376.672 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=10.00  <SPELL_UPDATE_COOLDOWN>
+376.955 C YOU CAST Stormstrike id=17364
+376.955 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <PARRY>
+378.005 - --- combat end
+378.005 - MW BY ID: stacks=5  <combat end>
+378.005 - CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=15.000  <combat end>
+378.005 - SS: active=true onGCD=false start=29547.690 dur=8 lit=false since=1.05  <combat end>
+378.221 - SS: active=true onGCD=nil start=29547.690 dur=8 lit=false since=1.27  <SPELL_UPDATE_USABLE>
+384.675 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=7.72  <SPELL_UPDATE_USABLE+1 frame>
+395.212 - SS: active=true onGCD=true start=29566.230 dur=1.304 lit=false since=18.26  <SPELL_UPDATE_COOLDOWN>
+397.780 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=20.82  <SPELL_UPDATE_USABLE>
+398.013 - YOU CAST Healing Wave id=8005
+406.983 - MW BY ID: none  <UNIT_AURA>
+406.983 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <UNIT_AURA>
+408.900 - SS: active=true onGCD=true start=29579.918 dur=1.500 lit=false since=31.94  <SPELL_UPDATE_COOLDOWN>
+409.134 - --- combat start
+409.134 C CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=SECRET  <SPELL_UPDATE_COOLDOWN>
+409.134 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=32.18  <SPELL_UPDATE_COOLDOWN>
+409.951 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=33.00  <overlay>
+410.234 C YOU CAST Stormstrike id=17364
+410.234 C CAST: LB=1739 CL=2174 HW=2609 GW=0 AR=8696 LBcost=104 haste=SECRET  <UNIT_AURA>
+410.234 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+411.535 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.30  <SPELL_UPDATE_USABLE>
+412.552 C CAST: LB=1304 CL=2174 HW=2609 GW=0 AR=8696 LBcost=78 haste=SECRET  <UNIT_AURA>
+414.152 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=3.92  <SPELL_UPDATE_COOLDOWN>
+417.603 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=7.37  <SPELL_UPDATE_COOLDOWN>
+417.887 C YOU CAST Stormstrike id=17364
+417.887 C CAST: LB=870 CL=2174 HW=2609 GW=0 AR=8696 LBcost=52 haste=SECRET  <UNIT_AURA>
+417.887 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+419.153 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.27  <SPELL_UPDATE_USABLE>
+420.687 C CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=SECRET  <UNIT_AURA>
+423.753 - --- combat end
+423.753 - MW BY ID: stacks=4  <combat end>
+423.753 - CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=15.000  <combat end>
+423.753 - SS: active=true onGCD=nil start=29588.621 dur=8 lit=false since=5.87  <combat end>
+425.620 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=7.73  <SPELL_UPDATE_USABLE>
+428.970 - SS: active=true onGCD=true start=29599.988 dur=1.304 lit=false since=11.08  <SPELL_UPDATE_COOLDOWN>
+431.803 - YOU CAST Healing Wave id=8005
+431.803 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=13.92  <own cast>
+438.736 - SS: active=true onGCD=true start=29609.754 dur=1.500 lit=false since=20.85  <SPELL_UPDATE_COOLDOWN>
+439.019 - YOU CAST Stormstrike id=17364
+439.019 - --- combat start
+439.019 - SS: active=true onGCD=false start=29609.754 dur=8 lit=false since=0.00  <combat start>
+439.019 C MW BY ID: none  <UNIT_AURA>
+439.019 C CAST: LB=435 CL=2174 HW=2609 GW=0 AR=8696 LBcost=26 haste=SECRET  <UNIT_AURA>
+439.019 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+439.336 C CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=SECRET  <UNIT_AURA>
+440.253 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.23  <SPELL_UPDATE_USABLE+1 frame>
+446.738 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=7.72  <SPELL_UPDATE_USABLE>
+447.021 C YOU CAST Stormstrike id=17364
+447.021 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+448.238 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.22  <SPELL_UPDATE_USABLE+1 frame>
+453.123 - --- combat end
+453.123 - MW BY ID: stacks=5  <combat end>
+453.123 - CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=15.000  <combat end>
+453.123 - SS: active=true onGCD=nil start=29617.754 dur=8 lit=false since=6.10  <combat end>
+454.747 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=7.73  <poll>
+459.147 - --- combat start
+459.147 C MW BY ID: none  <UNIT_AURA>
+459.147 C CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=SECRET  <UNIT_AURA>
+459.147 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=12.13  <UNIT_AURA>
+459.281 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=12.26  <SPELL_UPDATE_COOLDOWN>
+459.564 C YOU CAST Stormstrike id=17364
+459.564 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+460.864 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.30  <SPELL_UPDATE_USABLE>
+461.114 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=1.55  <SPELL_UPDATE_COOLDOWN>
+462.682 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=3.12  <SPELL_UPDATE_COOLDOWN>
+462.932 C YOU CAST Stormstrike id=17364
+462.932 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+464.232 C SS: active=true onGCD=nil start=SECRET dur=SECRET lit=false since=1.30  <SPELL_UPDATE_USABLE>
+470.685 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=7.75  <SPELL_UPDATE_USABLE>
+470.735 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=7.80  <SPELL_UPDATE_COOLDOWN>
+471.035 C YOU CAST Stormstrike id=17364
+471.035 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=0.00  <UNIT_AURA>
+471.185 C SS: active=true onGCD=true start=SECRET dur=SECRET lit=false since=0.15  <SPELL_UPDATE_COOLDOWN>
+472.235 C SS: active=true onGCD=false start=SECRET dur=SECRET lit=false since=1.20  <SPELL_UPDATE_USABLE>
+472.252 C SS: active=false onGCD=nil start=SECRET dur=SECRET lit=false since=1.22  <SPELL_UPDATE_USABLE+1 frame>
+473.369 - --- combat end
+473.369 - MW BY ID: stacks=5  <combat end>
+473.369 - CAST: LB=0 CL=2174 HW=2609 GW=0 AR=8696 LBcost=0 haste=15.000  <combat end>
+473.369 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=2.33  <combat end>
+480.422 - SS: active=true onGCD=true start=29651.440 dur=1.304 lit=false since=9.39  <SPELL_UPDATE_COOLDOWN>
+480.672 - YOU CAST Ghost Wolf id=1238640
+481.772 - SS: active=false onGCD=nil start=0 dur=0 lit=false since=10.74  <SPELL_UPDATE_USABLE>
+502.555 - MW BY ID: none  <UNIT_AURA>
+502.555 - CAST: LB=2174 CL=2174 HW=2609 GW=0 AR=8696 LBcost=130 haste=15.000  <UNIT_AURA>

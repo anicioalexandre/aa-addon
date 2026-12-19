@@ -70,5 +70,11 @@ Class files stop loading right away on other classes. A new alt means a new fold
 - `/aa test`: plays stacks 1 to 5 and both glows, without a fight.
 - `/aa debug`: prints the calculated stacks next to the real buff (out of combat).
 
+## Tests
+- Run with `lua5.1 tests/run.lua` from the repo folder. GitHub runs them on every push.
+- `tests/wow.lua` stands in for the game and loads the real addon files in `.toc` order.
+- `tests/fixtures/fights.log` holds 12 recorded fights that are replayed through the addon.
+- They cannot show how things look, or notice if a game update changes what addons can read.
+
 ## Still to confirm in game
 - That the count stays right when haste changes mid-fight. Haste stayed at 15% during the test.
