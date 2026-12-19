@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: aa-addon
+## Notes: Maelstrom Weapon rays and a Stormstrike reset glow.
+## Author: anicioalexandre
+## Version: 1.0.0
+
+core\Core.lua
+core\ButtonGlow.lua
+core\Overlay.lua
+
+classes\shaman\Maelstrom.lua
+classes\shaman\Stormstrike.lua
