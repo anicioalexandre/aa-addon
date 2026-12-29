@@ -1,12 +1,16 @@
 ## Interface: 16001
 ## Title: aa-addon
-## Notes: Maelstrom Weapon rays and a Stormstrike reset glow.
+## Notes: Maelstrom Weapon rays, a Stormstrike reset glow, and bars, gear and HUD layout for each dual spec.
 ## Author: anicioalexandre
 ## Version: 1.0.0
+## SavedVariablesPerCharacter: AAAddonBars, AAAddonGear, AAAddonLayouts
 
 core\Core.lua
 core\ButtonGlow.lua
 core\Overlay.lua
+core\SpecBars.lua
+core\SpecGear.lua
+core\SpecLayout.lua
 
 classes\shaman\Maelstrom.lua
 classes\shaman\Stormstrike.lua
