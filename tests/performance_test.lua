@@ -128,3 +128,83 @@ test("nothing runs while nothing happens", function()
     equal(CountSteps(function() game:AdvanceTo(600) end), 0, "steps in 10 minutes")
     equal(#game.timers, 0, "timers left waiting")
 end)
+
+---------------------------------------------------------------------------
+-- Bars and gear for each spec
+---------------------------------------------------------------------------
+
+local SPELLS = { 8044, 8005, 403, 421 } -- known in both specs, all with different names
+
+-- Two specs set up like the ones in the 2026-12-28 log: `buttons` filled slots, of which
+-- `different` hold another spell in spec 2, plus a gear set and an Edit Mode layout for
+-- each spec. Both specs have been visited, so everything is saved. The fake game's
+-- pickups, gear swaps and layout changes are made to create no tables, so any memory
+-- measured is the addon's own.
+local function NewSpecs(buttons, different)
+    local game = Game.new()
+    PrepareToMeasure(game)
+    for slot = 1, 180 do game.slots[slot] = nil end
+    for slot = 1, buttons do game.slots[slot] = { "spell", SPELLS[slot % 2 + 1] } end
+
+    local held = {}
+    C_Spell.PickupSpell = function(id)
+        if game.known[id] then
+            held[id] = held[id] or { "spell", id }
+            game.cursor = held[id]
+        end
+    end
+    game.sets[1], game.sets[0] = { name = "enh" }, { name = "healz" }
+    game.wearing = 1
+    AAAddonGear = { [1] = 1, [2] = 0 }
+    C_EquipmentSet.UseEquipmentSet = function(id)
+        game.wearing = id
+        game:Fire("EQUIPMENT_SWAP_FINISHED", true, id)
+        return true
+    end
+    C_EditMode.SetActiveLayout = function(index) game.layoutInfo.activeLayout = index end
+
+    game:SwitchSpec(2)
+    for slot = 1, different do game.slots[slot] = { "spell", SPELLS[slot % 2 + 3] } end
+    game:PickLayout("Healer")
+    game:SwitchSpec(1)
+    return game
+end
+
+local function SwitchBack(game)
+    game:SwitchSpec(game.specGroup == 1 and 2 or 1)
+end
+
+test("a spec switch with 12 of 48 buttons, the gear and the layout different", function()
+    local game = NewSpecs(48, 12)
+    Check(game, { steps = 11500, bytes = 850, lookups = 0 }, function() SwitchBack(game) end)
+    equal(game.slots[1][2], SPELLS[2], "spec 1's button is back")
+    equal(game.wearing, 1, "spec 1's set is on")
+end)
+
+test("a spec switch with every one of the 180 slots different", function()
+    local game = NewSpecs(180, 180)
+    Check(game, { steps = 24000, bytes = 1050, lookups = 0 }, function() SwitchBack(game) end)
+end)
+
+test("a spell update outside a spec switch", function()
+    local game = NewSpecs(48, 12)
+    Check(game, { steps = 1500, bytes = 650, lookups = 0 }, function()
+        game:Fire("SPELLS_CHANGED")
+        game:AdvanceTo(game.time + 1)
+    end)
+end)
+
+test("a fight starting and ending, with nothing waiting for combat to end", function()
+    local game = NewSpecs(48, 12)
+    Check(game, { steps = 250, bytes = 0, lookups = 4 }, function()
+        game:StartFight()
+        game:EndFight()
+    end)
+end)
+
+test("a gear swap started by something else", function()
+    local game = NewSpecs(48, 12)
+    Check(game, { steps = 20, bytes = 0, lookups = 0 }, function()
+        game:Fire("EQUIPMENT_SWAP_FINISHED", true, 7)
+    end)
+end)
