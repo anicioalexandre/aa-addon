@@ -21,7 +21,11 @@ local SPELL_NAMES = {
     [GHOST_WOLF[1]] = "Ghost Wolf",
     [GHOST_WOLF[2]] = "Ghost Wolf",
 }
-local ITEM_NAMES = { [6887] = "Spotted Yellowtail", [17364] = "Scrap" }
+local ITEM_NAMES = {
+    [6887] = "Spotted Yellowtail", [17364] = "Scrap",
+    [1001] = "Storm Axe", [1002] = "Storm Mace", [1003] = "Healing Mace",
+    [1004] = "Totem Shield", [1005] = "Tidal Charm",
+}
 
 -- Talent spells, known only in their own spec. Spec 1 is Enhancement, spec 2 Elemental.
 local SPEC_SPELLS = {
@@ -215,30 +219,100 @@ local function InstallGlobals(game)
         end,
     }
 
-    -- Equipment manager sets: game.sets[id] = { name = "enh", lost = 0, fails = false },
-    -- where lost counts items that can't be found and fails makes the game report the
-    -- swap as failed. game.wearing is the id of the set worn.
+    -- Equipment manager sets: game.sets[id] = { name = "enh", items = { [16] = id } },
+    -- with 0 for a slot the set leaves empty. ignored[slot] marks a slot left out of
+    -- the set, and where[slot] says why an item can't go on: "bank", "missing", or
+    -- "stuck" (in the bags, but the game won't put it on). fails makes the game report
+    -- the swap as failed, late makes it report before the gear is on, and refuses makes
+    -- UseEquipmentSet return false. game.wearing is the id of the set worn, and
+    -- game.worn[slot] the item in each slot.
     -- gameTie is the game's own tie to a spec, left over from before; the addon only
     -- clears it. The game's functions to make or look up ties are left out on purpose.
+    local function Location(set, slot)
+        local item = set.items and set.items[slot]
+        if not item then return end
+        if set.ignored and set.ignored[slot] then return 1 end
+        if item == 0 then return 0 end
+        local where = set.where and set.where[slot]
+        if where == "missing" then return -1 end
+        if where == "bank" then return 0x400000 + slot end
+        for wornSlot, worn in pairs(game.worn) do
+            if worn == item then return 0x100000 + wornSlot end
+        end
+        return 0x200000 + 0x100 + slot -- bag 1
+    end
+    local function CountLost(set)
+        local lost = 0
+        if not set.where then return lost end -- no new table, for the performance tests
+        for _, where in pairs(set.where) do
+            if where == "missing" then lost = lost + 1 end
+        end
+        return lost
+    end
     C_EquipmentSet = {
         GetEquipmentSetAssignedSpec = function(id) return game.sets[id].gameTie end,
         UnassignEquipmentSetSpec = function(id) game.sets[id].gameTie = nil end,
         GetEquipmentSetInfo = function(id)
             local set = game.sets[id]
             if not set then return end
-            local lost = set.lost or 0
+            local lost = CountLost(set)
             return set.name, 132627, id, game.wearing == id, 17, 17 - lost, 0, lost, 0
         end,
-        -- The swap finishes a moment later. A set with lost items is only partly put on.
+        GetItemIDs = function(id)
+            local items = {}
+            for slot, item in pairs(game.sets[id].items or {}) do items[slot] = item end
+            return items
+        end,
+        GetItemLocations = function(id)
+            local locations = {}
+            for slot in pairs(game.sets[id].items or {}) do
+                locations[slot] = Location(game.sets[id], slot)
+            end
+            return locations
+        end,
+        GetIgnoredSlots = function(id)
+            local ignored = {}
+            for slot in pairs(game.sets[id].ignored or {}) do ignored[slot] = true end
+            return ignored
+        end,
+        -- The swap finishes a moment later. Items that can't go on are left off.
         UseEquipmentSet = function(id)
             assert(not game.inCombat, "armor can't be changed in combat")
-            table.insert(game.equipped, game.sets[id].name)
+            local set = game.sets[id]
+            if set.refuses then return false end
+            table.insert(game.equipped, set.name)
             C_Timer.After(0, function()
-                local set = game.sets[id]
-                if (set.lost or 0) == 0 and not set.fails then game.wearing = id end
+                local function PutOn()
+                    local allOn = not set.fails
+                    for slot, item in pairs(set.items or {}) do
+                        if set.where and set.where[slot] then
+                            allOn = false
+                        elseif not (set.ignored and set.ignored[slot]) then
+                            game.worn[slot] = item ~= 0 and item or nil
+                        end
+                    end
+                    game.wearing = allOn and id or nil
+                end
+                if set.late then C_Timer.After(0.5, PutOn) else PutOn() end
                 game:Fire("EQUIPMENT_SWAP_FINISHED", not set.fails, id)
             end)
             return true
+        end,
+    }
+    function GetInventoryItemID(unit, slot)
+        assert(unit == "player")
+        return game.worn[slot]
+    end
+    function date(format) return "2026-12-29 12:00:00" end
+    -- Only band, for numbers that are never negative.
+    bit = {
+        band = function(a, b)
+            local result, place = 0, 1
+            while a > 0 and b > 0 do
+                if a % 2 == 1 and b % 2 == 1 then result = result + place end
+                a, b, place = math.floor(a / 2), math.floor(b / 2), place * 2
+            end
+            return result
         end,
     }
     Menu = {
@@ -321,7 +395,7 @@ function Game.new(options)
         known = {},
         bags = { [6887] = true, [17364] = true },
         macros = { Bolt = 10391, Burst = ELEMENTAL_MASTERY },
-        sets = {}, equipped = {},
+        sets = {}, equipped = {}, worn = {},
         specGroups = 2, -- 1 until dual spec is learned
         layoutInfo = {
             layouts = {
