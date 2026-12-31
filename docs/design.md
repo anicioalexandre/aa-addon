@@ -26,7 +26,8 @@ A small personal addon for WoW Forever (client 1.60.1, interface 16001). It star
 - An equipment manager set can be tied to Primary or Secondary from the menu on its gear icon ("Assign to:"). Choosing the selected spec again unties it. One set per spec. The ties are saved per character in `AAAddonGear`.
 - Switching to a spec puts on its set, unless it is already on. A spec with no set keeps the gear on.
 - Which slots change is up to the set (the equipment manager can ignore slots). Sets are not updated by the addon; save them in the equipment manager.
-- If the set can't all go on (items in the bank, say), one chat line names it. Otherwise it is silent.
+- Silent when the whole set goes on. Otherwise it looks again a second later (the game may report before the last item is on) and, if a slot is still wrong, names the set and then each slot that is off: the item the set wants, where that item is (in the bags, in the bank, worn in another slot, not found), and what is worn instead.
+- Each swap that went wrong is also logged, with the game's own answers and counts at the moment it reported and a second later. The last five are kept in `AAAddonGear.failedSwaps`, in `WTF\Account\<account>\<realm>\<character>\SavedVariables\aa-addon.lua` after a `/reload` or logout.
 
 ### HUD layout for each spec
 - Each dual spec keeps its own Edit Mode layout. The layout active when you leave a spec comes back when you return; a spec with nothing saved keeps the current one.
@@ -81,6 +82,7 @@ Tested in game on 2026-12-28:
 - The game did not equip the set on switching to Secondary. `C_SpecializationInfo.GetSpecialization()` was 1 in both specs, so the game's own swap (tied to that) never fires.
 - After a logout the tie to spec 2 was gone, while a tie to spec 1 stayed and put a shaman icon on the set. The game ties sets to specializations, and the server only keeps ties to one that exists.
 - So the addon keeps the ties itself, by dual spec number (1 or 2) and set id, and clears the game's own tie from a set it ties. It equips the set itself with `UseEquipmentSet` on `ACTIVE_TALENT_GROUP_CHANGED`, then checks the set on `EQUIPMENT_SWAP_FINISHED`.
+- To name the slots that are off, it compares `C_EquipmentSet.GetItemIDs` with `GetInventoryItemID("player", slot)`, skipping the slots in `GetIgnoredSlots`. `GetItemLocations` says where each item is: 0 for a slot the set leaves empty, 1 for an ignored slot, -1 for an item not found, or flags (on the player 0x100000, in bags 0x200000, in the bank 0x400000) plus a slot number.
 - The menu is extended with `Menu.ModifyMenu("MENU_PAPERDOLL_FRAME")`. Blizzard doesn't pass the set to it, so the set is read from the row under the mouse (`GetMouseFoci`), since the menu opens on a click of the row's gear icon.
 
 ### Edit Mode layouts
@@ -110,7 +112,7 @@ Class files stop loading right away on other classes. A new alt means a new fold
 - Supports the default action bars only.
 
 ## Performance
-- Runs only on events. No `OnUpdate`, no polling, no libraries. The only saved data is each spec's bars.
+- Runs only on events. No `OnUpdate`, no polling, no libraries. The only saved data is each spec's bars, gear and layout ties, and the last five gear swaps that went wrong.
 - Animations are built-in animation groups that run only while visible.
 - Buttons are looked up again only when the action bars change.
 - `tests/performance_test.lua` sets limits on the work and memory per event, so a slower change fails on GitHub.
@@ -131,5 +133,5 @@ Class files stop loading right away on other classes. A new alt means a new fold
 ## Still to confirm in game
 - That the count stays right when haste changes mid-fight. Haste stayed at 15% during the test.
 - Spec bars: the swap works in game (2026-12-28). Still unknown: whether the game lets an addon place a spell the spec doesn't know, and whether picking up a mount's spell puts the mount on the cursor.
-- Spec gear: the menu and the swap work in game, and ties stay after a logout (2026-12-28). Still unknown: what `EQUIPMENT_SWAP_FINISHED` reports when items are missing.
+- Spec gear: the menu and the swap work in game, and ties stay after a logout (2026-12-28). After both sets were changed, a switch said "couldn't put on all of your enh/healz set" with no way to tell why (2026-12-29); the slot-by-slot report and the log were added to find out. Still unknown: what `EQUIPMENT_SWAP_FINISHED` and `UseEquipmentSet` return when items are missing, and the slot numbers `GetItemLocations` uses for bags.
 - The layout switch: that `C_EditMode.SetActiveLayout` alone gets the layout applied, with no "action blocked" errors.
